@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>corei5 (josef / c0rel5)</title>
+<meta name="description" content="Independent developer and UI customization enthusiast.">
+<style>
+:root{--xp:#ece9d8;--line:#7f9db9;--ink:#000;--head:#0046d5}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+.win,.page,.card>div{min-width:0}
+.page{overflow-wrap:anywhere}
+body{margin:0;padding:18px 10px 56px;min-height:100vh;font:14px/1.5 Tahoma,Verdana,Geneva,sans-serif;color:var(--ink)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:#3a7bd5 url(img/bliss.jpg) center bottom/cover no-repeat}
+a{color:#0000ee} a:visited{color:#551a8b} a:hover{color:#d00}
+:focus-visible{outline:1px dotted #000;outline-offset:2px}
+.e{width:19px;height:19px;image-rendering:pixelated;vertical-align:-4px}
+
+/* Windows XP Luna window */
+.win{max-width:780px;margin:0 auto;background:var(--xp);border:3px solid #0831d9;border-top:0;border-radius:8px 8px 0 0;
+  box-shadow:inset 0 0 0 1px #3a7bef,4px 6px 18px rgba(0,0,40,.55)}
+.bar{display:flex;align-items:center;gap:6px;margin:0 -3px;padding:4px 5px 4px 6px;border-radius:8px 8px 0 0;color:#fff;font-weight:bold;
+  text-shadow:1px 1px #0f1089;
+  background:linear-gradient(180deg,#0997ff,#0053ee 8%,#0050ee 40%,#06f 88%,#06f 93%,#005bff 95%,#003dd7 96%,#003dd7)}
+.bar .t{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar i{width:21px;height:21px;border:1px solid #fff;border-radius:3px;display:grid;place-items:center;font:bold 13px/1 Tahoma,sans-serif;
+  font-style:normal;text-shadow:none;
+  background:radial-gradient(circle at 90% 90%,#0054e9 0,#2263d5 55%,#4479e4 70%,#a3bbec 90%,#fff 100%)}
+.bar i:last-child{background:radial-gradient(circle at 90% 90%,#cc4600 0,#dc6527 55%,#cd7546 70%,#ffccb2 90%,#fff 100%)}
+.menu{padding:2px 6px;border-bottom:1px solid #d0ceba;font-size:13px}
+.menu span{display:inline-block;padding:1px 7px}
+
+.page{padding:10px}
+.card{display:flex;gap:14px;align-items:center;padding:12px;background:#fff;border:1px solid var(--line);box-shadow:inset 1px 1px 0 #cdd8e6}
+.dp{flex:none;width:96px;height:96px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);box-shadow:2px 2px 0 #b9b7a4}
+.dp img{width:76px;height:76px;image-rendering:pixelated}
+/* gif slot: replace the src inside .dp with your own gif (up to 96x96) */
+h1{margin:0;font:bold 28px/1.1 Tahoma,Verdana,sans-serif;color:var(--head)}
+.st{font-size:13px;color:#1f7a12}
+.st:before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;background:#3cb21c;border:1px solid #1f7a12;border-radius:50%}
+.pm{margin:4px 0 0}
+.pm small{color:#555}
+
+.ticker{margin:10px 0;border:1px solid #000;background:#ffffe1;overflow:hidden;white-space:nowrap;padding:2px 0}
+.ticker div{display:inline-block;padding-left:100%;animation:tick 22s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none;padding-left:8px;white-space:normal}}
+
+fieldset{margin:12px 0 0;padding:0 14px 12px;min-width:0;background:#fff;border:1px solid #c4c1ae;border-radius:3px}
+legend{float:left;width:100%;padding:8px 0 6px;margin:0 0 8px;font-weight:bold;color:var(--head);font-size:15px;border-bottom:1px solid #e4e2d3}
+legend+*{clear:both}
+ul.list{margin:0;padding:0;list-style:none}
+ul.list li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #e4e2d3}
+ul.list li:last-child{border-bottom:0}
+ul.list .e{flex:none;width:38px;height:38px;margin-top:2px}
+ul.list b a{font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media (max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.card{flex-direction:column;text-align:center}}
+.tags{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.tags li{padding:2px 9px;background:#f5f4ea;border:1px solid #c4c1ae;border-radius:3px}
+
+.btn{display:inline-block;margin:4px 6px 0 0;padding:3px 16px;color:#000;text-decoration:none;font-size:13px;min-width:75px;text-align:center;
+  background:linear-gradient(180deg,#fff,#ecebe5 86%,#d8d0c4);border:1px solid #003c74;border-radius:3px}
+.btn:hover{box-shadow:inset 0 -2px #e5a43c,inset 0 2px #fff0cf,inset 2px 0 #fcd889,inset -2px 0 #fcd889;color:#000}
+.btn:active{background:#d8d0c4}
+.fine{font-size:12px;color:#555;margin:8px 0 0}
+
+.foot{margin:14px 0 0;padding:10px 0 2px;border-top:1px solid #aca899;box-shadow:0 -1px #fff;text-align:center;font-size:13px}
+.foot code{background:#fff;border:1px solid #c4c1ae;padding:0 5px}
+.ie{margin:6px 0 0;font-size:11px;color:#555}
+.status{display:flex;gap:2px;padding:3px 4px;border-top:1px solid #d0ceba;font-size:12px}
+.status span{padding:1px 8px;border:1px solid;border-color:#a0a0a0 #fff #fff #a0a0a0}
+.status span:first-child{flex:1}
+.task{position:fixed;left:0;right:0;bottom:0;height:32px;display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;z-index:5;
+  background:linear-gradient(#3168d5 0,#4993e6 9%,#2a62dc 20%,#245edb 80%,#1941a5 100%);border-top:1px solid #0c3fb8}
+.start{height:100%;padding:0 20px 0 12px;display:flex;align-items:center;font:italic bold 18px Tahoma,sans-serif;text-shadow:1px 1px 2px #1a3a0a;
+  border-radius:0 12px 12px 0;background:linear-gradient(#5db657 0,#3c9d36 20%,#2f8a2a 80%,#2a7a25 100%);box-shadow:inset -2px 0 4px rgba(0,0,0,.25)}
+.tb{flex:1;max-width:210px;height:24px;padding:0 10px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;border-radius:3px;
+  background:#1e52b7;box-shadow:inset 1px 1px 2px #0a2a80,0 0 0 1px #0c3fb8}
+.tray{margin-left:auto;height:100%;display:flex;align-items:center;gap:8px;padding:0 12px;border-left:1px solid #0c4fb0;
+  background:linear-gradient(#0f8ff0,#1291ec 20%,#0b80e0)}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="bar"><img class="e" src="emoticons/messenger.png" alt=""><span class="t">corei5 (josef / c0rel5)</span><i aria-hidden="true">_</i><i aria-hidden="true">□</i><i aria-hidden="true">×</i></div>
+  <div class="menu" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Tools</span><span>Help</span></div>
+
+  <main class="page">
+    <section class="card">
+      <div class="dp"><img src="emoticons/winking-smile.gif" alt=""></div>
+      <div>
+        <h1>corei5</h1>
+        <div class="st">josef / c0rel5 (Online)</div>
+        <p class="pm">Independent developer and UI customization enthusiast.<br>
+        <small><code>corei5</code> is just a personal nickname — not related to Intel.</small></p>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div>
+      <img class="e" src="emoticons/star.png" alt=""> Android apps
+      <img class="e" src="emoticons/star.png" alt=""> exteraGram plugins
+      <img class="e" src="emoticons/star.png" alt=""> Metro UI &amp; Windows 7 Aero
+      <img class="e" src="emoticons/star.png" alt=""> Team Fortress 2
+      <img class="e" src="emoticons/star.png" alt=""> Kotlin &amp; Jetpack Compose
+    </div></div>
+
+    <fieldset>
+      <legend>What do I build?</legend>
+      <p style="margin:0 0 6px">Mostly Android apps, client plugins, and small web/game projects:</p>
+      <ul class="list">
+        <li><img class="e" src="emoticons/note.png" alt=""><div><b><a href="https://github.com/c0rel5/MetroPlayer">MetroPlayer</a></b><br>Android audio player inspired by Windows Phone Metro UI and Windows 7 Aero.</div></li>
+        <li><img class="e" src="emoticons/airplane.png" alt=""><div><b><a href="https://github.com/c0rel5/metromap">Metro Map</a></b><br>Minimalist Metro-style map app built with Kotlin, Jetpack Compose, and OpenStreetMap.</div></li>
+        <li><img class="e" src="emoticons/lightning.gif" alt=""><div><b><a href="https://github.com/c0rel5/forkplug">forkplug</a></b><br>Customization plugin for exteraGram (animations, role badges, Material 3 Expressive indicators).</div></li>
+        <li><img class="e" src="emoticons/computer.png" alt=""><div><b><a href="https://github.com/c0rel5/writ-browser-main">Writ Browser</a></b><br>Lightweight Android browser on Material Design 3.</div></li>
+      </ul>
+    </fieldset>
+
+    <div class="two">
+      <fieldset>
+        <legend><img class="e" src="emoticons/light-bulb.png" alt=""> Tech &amp; Dev</legend>
+        Kotlin, Jetpack Compose, C++, HTML5/WebGL, and Linux/Windows desktop theming.
+      </fieldset>
+      <fieldset>
+        <legend><img class="e" src="emoticons/rainbow.png" alt=""> Aesthetics</legend>
+        Windows Phone Metro UI, Windows 7, Frutiger Aero, and classic minimalist interfaces.
+      </fieldset>
+    </div>
+
+    <fieldset>
+      <legend><img class="e" src="emoticons/unused-xbox.png" alt=""> What games do I play?</legend>
+      <p style="margin:0 0 8px">Mostly Source-engine classics and indie titles:</p>
+      <ul class="tags">
+        <li>Team Fortress 2</li><li>Half-Life 2</li><li>Garry's Mod</li><li>Terraria</li>
+        <li>Hotline Miami</li><li>The Binding of Isaac</li><li>Geometry Dash</li><li>S.T.A.L.K.E.R.</li>
+      </ul>
+    </fieldset>
+
+    <fieldset>
+      <legend><img class="e" src="emoticons/steam.png" alt=""> Steam &amp; Trade</legend>
+      <div class="steam">
+        <div>
+          <a class="btn" href="https://steamcommunity.com/profiles/76561198773692405/"><img class="e" src="emoticons/boy.png" alt=""> Steam profile</a>
+          <a class="btn" href="https://steamcommunity.com/tradeoffer/new/?partner=813426677&amp;token=RG-tKCu4"><img class="e" src="emoticons/gift-with-a-bow.png" alt=""> Send a trade</a>
+          <p class="fine">Friend requests are not accepted.</p>
+          <p style="margin:8px 0 0">If you like any of my projects and want to drop a small thank-you, Steam trades are always welcome — preferably <b>Team Fortress 2</b> items, since that's what I mainly play (cards or backgrounds are fine too). Please note that I don't accept random friend requests. <img class="e" src="emoticons/thumbs-up.png" alt=""></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="foot">
+      <b>GitHub:</b> <a href="https://github.com/c0rel5">@c0rel5</a> &nbsp;|&nbsp;
+      <b>Aliases:</b> <code>corei5</code> <code>josef</code> <code>c0rel5</code><br>
+      <img class="e" src="emoticons/red-heart.png" alt=""> <img class="e" src="emoticons/sun.png" alt=""> <img class="e" src="emoticons/party-smile.gif" alt=""> <img class="e" src="emoticons/devil.png" alt="">
+      <div class="ie">Best viewed in Internet Explorer 6 at 800x600 :)</div>
+    </div>
+  </main>
+  <div class="status"><span>Done</span><span>Internet</span></div>
+</div>
+<div class="task"><div class="start">start</div><div class="tb">corei5 (josef / c0rel5)</div>
+  <div class="tray"><img class="e" src="emoticons/steam.png" alt=""><span id="clk"></span></div></div>
+<script>try{var c=document.getElementById("clk");function t(){c.textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}t();setInterval(t,30000)}catch(e){}</script>
+</body>
+</html>
